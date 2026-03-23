@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-mono: var(--font-mono);
+  --font-display: var(--font-display);
+  --color-terminal-green: #39ff85;
+  --color-terminal-red: #ff4757;
+  --color-terminal-amber: #ffbe0b;
+  --color-terminal-cyan: #00d4ff;
+  --color-terminal-dim: #3a3f4b;
+  --color-surface: #0c0d12;
+  --color-surface-raised: #12141c;
+  --color-surface-hover: #181b26;
+  --color-border: #1e2130;
+  --color-text-primary: #e2e5ed;
+  --color-text-secondary: #6b7084;
+  --color-text-muted: #3d4155;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #1e2130 transparent;
+}
+
+body {
+  background: #050508;
+}
+
+/* Scanline overlay */
+.scanlines::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.03) 2px,
+    rgba(0, 0, 0, 0.03) 4px
+  );
+  pointer-events: none;
+  z-index: 100;
+}
+
+/* Glow effect for active elements */
+.glow-green {
+  box-shadow: 0 0 8px rgba(57, 255, 133, 0.15),
+    0 0 20px rgba(57, 255, 133, 0.05);
+}
+
+.glow-red {
+  box-shadow: 0 0 8px rgba(255, 71, 87, 0.2),
+    0 0 20px rgba(255, 71, 87, 0.08);
+}
+
+/* Pulse animation for live indicator */
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Row entrance animation */
+.row-enter {
+  animation: fade-in-up 0.25s ease-out forwards;
+}
+
+/* Modal backdrop */
+.modal-backdrop {
+  animation: fade-in 0.15s ease-out forwards;
+}
+
+/* Checkbox styling */
+input[type="checkbox"] {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid #3a3f4b;
+  border-radius: 3px;
+  background: transparent;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.15s ease;
+}
+
+input[type="checkbox"]:checked {
+  background: #39ff85;
+  border-color: #39ff85;
+}
+
+input[type="checkbox"]:checked::after {
+  content: "";
+  position: absolute;
+  left: 3.5px;
+  top: 1px;
+  width: 4px;
+  height: 7px;
+  border: solid #050508;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+
+input[type="checkbox"]:hover {
+  border-color: #6b7084;
+}
